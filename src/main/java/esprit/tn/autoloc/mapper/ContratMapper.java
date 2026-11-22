@@ -2,6 +2,7 @@ package esprit.tn.autoloc.mapper;
 
 import esprit.tn.autoloc.Entities.Contrat;
 import esprit.tn.autoloc.Entities.Reservation;
+import esprit.tn.autoloc.dto.ContratDTO;
 import esprit.tn.autoloc.dto.ContratRequest;
 import esprit.tn.autoloc.dto.ContratResponse;
 import lombok.RequiredArgsConstructor;
@@ -40,5 +41,10 @@ public class ContratMapper {
         return new ContratResponse(c.getIdContrat(), c.getDateSignature(), c.getMontantTotal(), c.isValide(),
                 c.getReservation() != null ? c.getReservation().getIdReservation() : null,
                 c.getPaiements().stream().map(paiementMapper::toResponse).toList());
+    }
+
+    public ContratDTO toDTO(Contrat c) {
+        return new ContratDTO(c.getIdContrat(), c.getDateSignature(), c.getMontantTotal(), c.isValide(),
+                c.getReservation() != null ? c.getReservation().getIdReservation() : null);
     }
 }
