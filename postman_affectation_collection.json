@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "AutoLoc - Affectation Services",
+    "description": "Collection pour tester les services d'affectation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Affecter une réservation à un client",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/affectations/reservations/:idReservation/client?nom=Dupont&prenom=Jean",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "affectations", "reservations", ":idReservation", "client"],
+          "query": [
+            {
+              "key": "nom",
+              "value": "Dupont",
+              "description": "Nom du client"
+            },
+            {
+              "key": "prenom",
+              "value": "Jean",
+              "description": "Prénom du client"
+            }
+          ],
+          "variable": [
+            {
+              "key": "idReservation",
+              "value": "1",
+              "description": "ID de la réservation"
+            }
+          ]
+        },
+        "description": "Affecte une réservation existante à un client identifié par son nom et prénom"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Affecter un équipement à un véhicule",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/affectations/vehicules/:idVehicule/equipements/:idEquipement",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "affectations", "vehicules", ":idVehicule", "equipements", ":idEquipement"],
+          "variable": [
+            {
+              "key": "idVehicule",
+              "value": "1",
+              "description": "ID du véhicule"
+            },
+            {
+              "key": "idEquipement",
+              "value": "1",
+              "description": "ID de l'équipement"
+            }
+          ]
+        },
+        "description": "Ajoute un équipement à un véhicule"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Affecter une maintenance à un véhicule",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/affectations/vehicules/maintenances?description=Révision complète&immatriculation=ABC-123-XY",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "affectations", "vehicules", "maintenances"],
+          "query": [
+            {
+              "key": "description",
+              "value": "Révision complète",
+              "description": "Description de la maintenance"
+            },
+            {
+              "key": "immatriculation",
+              "value": "ABC-123-XY",
+              "description": "Immatriculation du véhicule"
+            }
+          ]
+        },
+        "description": "Crée une maintenance pour un véhicule identifié par son immatriculation"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Affecter un contrat à une réservation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/affectations/contrats?dateSignature=2026-11-27&dateDebut=2026-12-01&dateFin=2026-12-05",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "affectations", "contrats"],
+          "query": [
+            {
+              "key": "dateSignature",
+              "value": "2026-11-27",
+              "description": "Date de signature du contrat (format: YYYY-MM-DD)"
+            },
+            {
+              "key": "dateDebut",
+              "value": "2026-12-01",
+              "description": "Date de début de la réservation (format: YYYY-MM-DD)"
+            },
+            {
+              "key": "dateFin",
+              "value": "2026-12-05",
+              "description": "Date de fin de la réservation (format: YYYY-MM-DD)"
+            }
+          ]
+        },
+        "description": "Crée un contrat pour une réservation existante correspondant à la période donnée"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Créer réservation et contrat associé",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-12-10\",\n  \"dateFin\": \"2026-12-15\",\n  \"clientId\": 1,\n  \"vehiculeId\": 1,\n  \"contrat\": {\n    \"dateSignature\": \"2026-11-27\",\n    \"montantTotal\": 225.00,\n    \"valide\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/affectations/reservations-contrats",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "affectations", "reservations-contrats"]
+        },
+        "description": "Crée une réservation et son contrat associé en une seule transaction"
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Créer un client",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"email\": \"jean.dupont@example.com\",\n  \"telephone\": \"0612345678\",\n  \"numPermis\": \"PERM123456\",\n  \"dateInscription\": \"2026-11-27\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/clients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "clients"]
+        },
+        "description": "Créer un client pour les tests (à exécuter en premier)"
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Créer une agence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Agence Centre-Ville\",\n  \"adresse\": \"123 Rue Principale\",\n  \"telephone\": \"01234567\",\n  \"email\": \"centre@autoloc.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/agences",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "agences"]
+        },
+        "description": "Créer une agence pour les tests"
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Créer un véhicule",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"immatriculation\": \"ABC-123-XY\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 45.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/vehicules",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "vehicules"]
+        },
+        "description": "Créer un véhicule pour les tests"
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Créer un équipement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"libelle\": \"GPS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/equipements",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "equipements"]
+        },
+        "description": "Créer un équipement pour les tests"
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Créer une réservation sans client",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-05\",\n  \"vehiculeId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/reservations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "reservations"]
+        },
+        "description": "Créer une réservation sans client ni contrat pour le test 1 et 4"
+      },
+      "response": []
+    }
+  ]
+}

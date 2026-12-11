@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "AutoLoc - Requêtes Métier",
+    "description": "Collection pour tester les requêtes métier (Keyword et JPQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Requêtes KEYWORD",
+      "item": [
+        {
+          "name": "1. Contrats d'un client (par nom et prénom)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/contrats/client?nom=Dupont&prenom=Jean",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "contrats", "client"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "Dupont",
+                  "description": "Nom du client"
+                },
+                {
+                  "key": "prenom",
+                  "value": "Jean",
+                  "description": "Prénom du client"
+                }
+              ]
+            },
+            "description": "Récupérer la liste des contrats d'un client par son nom et prénom"
+          }
+        },
+        {
+          "name": "2. Réservations client-véhicule par période",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/reservations/client-vehicule?nom=Dupont&prenom=Jean&idVehicule=1&dateDebut=2024-01-01&dateFin=2024-12-31",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "reservations", "client-vehicule"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "Dupont",
+                  "description": "Nom du client"
+                },
+                {
+                  "key": "prenom",
+                  "value": "Jean",
+                  "description": "Prénom du client"
+                },
+                {
+                  "key": "idVehicule",
+                  "value": "1",
+                  "description": "ID du véhicule"
+                },
+                {
+                  "key": "dateDebut",
+                  "value": "2024-01-01",
+                  "description": "Date début période"
+                },
+                {
+                  "key": "dateFin",
+                  "value": "2024-12-31",
+                  "description": "Date fin période"
+                }
+              ]
+            },
+            "description": "Liste des réservations d'un client pour un véhicule avec date fin entre deux dates, ordonné par date fin décroissant"
+          }
+        },
+        {
+          "name": "3. Agences avec contrat supérieur à montant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/agences/contrat-superieur?montant=1000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "agences", "contrat-superieur"],
+              "query": [
+                {
+                  "key": "montant",
+                  "value": "1000",
+                  "description": "Montant minimum du contrat"
+                }
+              ]
+            },
+            "description": "Liste des agences ayant un contrat dont le montant total est supérieur au montant spécifié"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Requêtes JPQL",
+      "item": [
+        {
+          "name": "1. Véhicules disponibles (ville, catégorie, période)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/vehicules/disponibles?ville=Tunis&categorie=BERLINE&dateDebut=2024-12-15&dateFin=2024-12-20",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "vehicules", "disponibles"],
+              "query": [
+                {
+                  "key": "ville",
+                  "value": "Tunis",
+                  "description": "Ville de l'agence"
+                },
+                {
+                  "key": "categorie",
+                  "value": "BERLINE",
+                  "description": "Catégorie (BERLINE, SUV, COMPACTE, CITADINE, LUXE)"
+                },
+                {
+                  "key": "dateDebut",
+                  "value": "2024-12-15",
+                  "description": "Date début location"
+                },
+                {
+                  "key": "dateFin",
+                  "value": "2024-12-20",
+                  "description": "Date fin location"
+                }
+              ]
+            },
+            "description": "Véhicules disponibles excluant ceux avec réservation chevauchante"
+          }
+        },
+        {
+          "name": "2. Chiffre d'affaires par agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/agences/chiffre-affaires",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "agences", "chiffre-affaires"]
+            },
+            "description": "Somme des montants de contrats par agence"
+          }
+        },
+        {
+          "name": "3. Contrats arrivant à échéance (N heures)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/contrats/echeance?heures=48",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "contrats", "echeance"],
+              "query": [
+                {
+                  "key": "heures",
+                  "value": "48",
+                  "description": "Nombre d'heures avant échéance (défaut: 48)"
+                }
+              ]
+            },
+            "description": "Liste des contrats arrivant à échéance sous N heures"
+          }
+        },
+        {
+          "name": "4. Top 5 clients par nombre de réservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8089/autoloc/api/requetes-metier/clients/top5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8089",
+              "path": ["autoloc", "api", "requetes-metier", "clients", "top5"]
+            },
+            "description": "Top 5 des clients par nombre de réservations"
+          }
+        }
+      ]
+    }
+  ]
+}
